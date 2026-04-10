@@ -1,0 +1,44 @@
+{
+  "name": "workspace-admin-auditor-mcp",
+  "version": "1.0.0",
+  "main": "dist/index.js",
+  "type": "module",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "prepublishOnly": "npm run build",
+    "test": "npm run build && node --test tests/tools.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "google-workspace",
+    "admin-sdk",
+    "security",
+    "it-operations"
+  ],
+  "license": "MIT",
+  "description": "MCP server that audits Google Workspace roles, groups, OAuth grants, and user hygiene.",
+  "bin": {
+    "workspace-admin-auditor-mcp": "./dist/index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "@types/express": "^5.0.6",
+    "express": "^5.2.1",
+    "googleapis": "^163.0.0",
+    "zod": "^4.1.12"
+  },
+  "devDependencies": {
+    "@types/node": "^25.6.0",
+    "typescript": "^6.0.2"
+  }
+}
