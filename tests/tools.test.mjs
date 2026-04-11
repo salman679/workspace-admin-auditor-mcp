@@ -135,6 +135,31 @@ test("MCP server exposes workspace audit tools through in-memory transport", asy
       "audit_user_hygiene",
     ]);
 
+    const prompts = await client.listPrompts();
+    assert.deepEqual(
+      prompts.prompts.map((prompt) => prompt.name).sort(),
+      ["plan_workflow", "summarize_results"]
+    );
+
+    const resources = await client.listResources();
+    assert.deepEqual(
+      resources.resources.map((resource) => resource.name).sort(),
+      ["usage-overview", "workflow-playbooks"]
+    );
+
+    const overview = await client.readResource({
+      uri: "guide://workspace-admin-auditor-mcp/overview",
+    });
+    assert.match(overview.contents[0].text, /Workspace Admin Auditor/);
+
+    const prompt = await client.getPrompt({
+      name: "plan_workflow",
+      arguments: {
+        objective: "Review the highest-risk admin surface first.",
+      },
+    });
+    assert.equal(prompt.messages.length > 0, true);
+
     const result = await client.callTool({
       name: "audit_admin_roles",
       arguments: {},

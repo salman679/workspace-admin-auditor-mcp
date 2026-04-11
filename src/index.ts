@@ -22,6 +22,7 @@ import {
   type WorkspaceGroup,
   type WorkspaceUser,
 } from "./tools.js";
+import { registerContext } from "./context.js";
 
 export type WorkspaceFactory = () => WorkspaceAdminClientLike;
 
@@ -291,6 +292,8 @@ export function createServer(options: { workspaceFactory?: WorkspaceFactory } = 
       }
     }
   );
+
+  registerContext(server);
 
   return server;
 }
