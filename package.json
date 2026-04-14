@@ -24,6 +24,18 @@
   ],
   "license": "MIT",
   "description": "MCP server that audits Google Workspace roles, groups, OAuth grants, and user hygiene.",
+  "author": {
+    "name": "Salman Izhar",
+    "url": "https://www.linkedin.com/in/salman-izhar/"
+  },
+  "homepage": "https://www.salmanizhar.com",
+  "socials": {
+    "website": "https://www.salmanizhar.com",
+    "linkedin": "https://www.linkedin.com/in/salman-izhar/",
+    "whatsapp": "https://wa.me/8801690181508",
+    "instagram": "https://www.instagram.com/mdsalmanizhar/",
+    "github": "https://github.com/salman679"
+  },
   "bin": {
     "workspace-admin-auditor-mcp": "./dist/index.js"
   },

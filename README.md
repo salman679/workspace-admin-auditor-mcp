@@ -33,3 +33,11 @@ node dist/index.js
 - This server is read-only.
 - This server is read-only and designed for auditing, not mutation.
 - Live API verification still requires real Google credentials.
+
+## Contact
+
+- Website: https://www.salmanizhar.com
+- LinkedIn: https://www.linkedin.com/in/salman-izhar/
+- WhatsApp: +8801690181508
+- Instagram: https://www.instagram.com/mdsalmanizhar/
+- GitHub: https://github.com/salman679
